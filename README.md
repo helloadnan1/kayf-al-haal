@@ -1,16 +1,27 @@
-# React + Vite
+# কাইফ আল হাল? (Kayf al-Haal)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> জীবনের প্রতিটি অবস্থায় আয়াত, হাদিস ও হিকমাহর সন্ধানে
 
-Currently, two official plugins are available:
+একটা বাংলা-ভাষী চ্যাটবট যা ব্যবহারকারীর মানসিক অবস্থা, জীবনের পরিস্থিতি বা যেকোনো
+টপিক পড়ে প্রাসঙ্গিক কুরআনের আয়াত, হাদিস এবং ইসলামী স্কলারদের হিকমাহ খুঁজে বের করে —
+মূল আরবি টেক্সট, বাংলা অনুবাদ, এবং বই/লেখকের রেফারেন্সসহ।
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+প্রম্পট উদাহরণ: "আমি টেনশনে আছি", "দ্রুত বিয়ে করতে চাই", "পড়ালেখা নিয়ে দুশ্চিন্তায় আছি" ইত্যাদি। 
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## টেক স্ট্যাক
 
-## Expanding the ESLint configuration
+- **ফ্রন্টএন্ড:** React + Vite
+- **ব্যাকএন্ড:** Netlify Functions (serverless, ES Module format, v2)
+- **অনুবাদ:** Google Gemini API (`gemini-flash-lite-latest`)
+- **ইসলামী লাইব্রেরি:** [Qaf API](https://docs.qaf.ai)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## লোকাল সেটআপ
+
+### প্রয়োজনীয় জিনিস
+
+- Node.js (v18+)
+- [Qaf API key](https://docs.qaf.ai)
+- [Google Gemini API key](https://aistudio.google.com)
+- Netlify CLI: `npm install -g netlify-cli`
