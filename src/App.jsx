@@ -7,7 +7,7 @@ export default function App() {
     {
       role: "bot",
       reply:
-        "আসসালামু আলাইকুম। আপনার মনের অবস্থা, কোনো টপিক, বা জানতে চাওয়া বিষয় লিখুন — প্রাসঙ্গিক আয়াত, হাদিস ও হিকমত খুঁজে দেব।",
+        "আসসালামু আলাইকুম। কেমন আছেন? আপনার মনের অবস্থা, জীবনের কোনো সমস্যা বা জানতে চাওয়া বিষয়ে লিখুন — প্রাসঙ্গিক আয়াত, হাদিস ও হিকমাহ খুঁজে দেব।",
       sources: [],
     },
   ]);
@@ -54,8 +54,11 @@ export default function App() {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header__pattern" aria-hidden="true" />
-        <h1>কাফ</h1>
-        <p>আয়াত, হাদিস ও হিকমতের সন্ধানে</p>
+        <div className="app-header__text">
+          <h1>কাইফ আল হাল?</h1>
+          <p>জীবনের প্রতিটি অবস্থায় আয়াত, হাদিস ও হিকমাহর সন্ধানে</p>
+        </div>
+        <img src="/logo.svg" alt="কাইফ আল হাল লোগো" className="app-header__logo" />
       </header>
       <ChatWindow messages={messages} loading={loading} onSend={sendMessage} />
     </div>

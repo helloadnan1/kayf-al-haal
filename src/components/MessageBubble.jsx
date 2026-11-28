@@ -11,7 +11,7 @@ export default function MessageBubble({ message }) {
 
   return (
     <div className={`msg msg--bot ${message.isError ? "msg--error" : ""}`}>
-      <p className="msg__reply">{message.reply}</p>
+      <p className="msg__intro">{message.reply}</p>
       {message.sources?.length > 0 && (
         <div className="msg__sources">
           {message.sources.map((s, i) => (

@@ -36,7 +36,7 @@ export default function ChatWindow({ messages, loading, onSend }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="যেমন: আমি টেনশনে আছি, বিয়ে, পড়ালেখা..."
+          placeholder="পড়ালেখা, চাকুরী, বিয়ে - জীবনের যেকোনো সমস্যা..."
           disabled={loading}
         />
         <button type="submit" disabled={loading || !input.trim()}>
