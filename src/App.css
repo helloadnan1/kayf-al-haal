@@ -434,3 +434,151 @@ body {
 .source-card__share:hover {
   background: var(--tint);
 }
+
+
+.source-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+
+.source-card__bookmark {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.source-card__bookmark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.source-card__bookmark--active {
+  color: var(--gold);
+}
+
+.bookmarks-toggle {
+  position: relative;
+  z-index: 1;
+  background: rgba(242, 238, 223, 0.12);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bookmarks-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 32, 27, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+}
+
+@media (min-width: 640px) {
+  .modal-overlay {
+    align-items: center;
+  }
+}
+
+.modal-panel {
+  background: var(--paper);
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  border-radius: 16px 16px 0 0;
+  padding: 1.3rem;
+  overflow-y: auto;
+  border: 1px solid var(--gold);
+  border-bottom: none;
+}
+
+@media (min-width: 640px) {
+  .modal-panel {
+    border-radius: 14px;
+    border-bottom: 1px solid var(--gold);
+  }
+}
+
+.modal-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-panel__header h2 {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 1.15rem;
+  color: var(--emerald);
+  margin: 0;
+}
+
+.modal-panel__close {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modal-panel__empty {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.modal-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bookmark-item {
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.bookmark-item__bangla {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.bookmark-item__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.bookmark-item__remove {
+  background: none;
+  border: none;
+  color: #8a3b2f;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-decoration: underline;
+  flex-shrink: 0;
+}

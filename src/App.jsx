@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ChatWindow from "./components/ChatWindow";
+import BookmarksModal from "./components/BookmarksModal";
 import "./App.css";
 
 export default function App() {
@@ -14,11 +15,13 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   const [isDark, setIsDark] = useState(false); // ← ডার্ক মোড সাময়িক বন্ধ, আগের লজিক কমেন্টে রাখা হলো
-// const [isDark, setIsDark] = useState(() => {
-//   const saved = localStorage.getItem("kayf-theme");
-//   if (saved) return saved === "dark";
-//   return window.matchMedia("(prefers-color-scheme: dark)").matches;
-// });
+  // const [isDark, setIsDark] = useState(() => {
+  //   const saved = localStorage.getItem("kayf-theme");
+  //   if (saved) return saved === "dark";
+  //   return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // });
+
+  const [showBookmarks, setShowBookmarks] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -73,6 +76,20 @@ export default function App() {
           <h1>কাইফ আল হাল?</h1>
           <p>জীবনের প্রতিটি অবস্থায় আয়াত, হাদিস ও হিকমাহর সন্ধানে</p>
         </div>
+
+        <button
+          type="button"
+          className="bookmarks-toggle"
+          onClick={() => setShowBookmarks(true)}
+          aria-label="সংরক্ষিত দেখুন"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path
+              d="M6 3.5h12a1 1 0 011 1V21l-7-4-7 4V4.5a1 1 0 011-1z"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
         <button
           type="button"
           className="theme-toggle"
@@ -105,6 +122,9 @@ export default function App() {
         />
       </header>
       <ChatWindow messages={messages} loading={loading} onSend={sendMessage} />
+      {showBookmarks && (
+        <BookmarksModal onClose={() => setShowBookmarks(false)} />
+      )}
     </div>
   );
 }

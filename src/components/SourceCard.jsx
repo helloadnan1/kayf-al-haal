@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isBookmarked, toggleBookmark } from "../utils/bookmarks";
 
 const TYPE_LABELS = {
   ayat: "আয়াত",
@@ -8,32 +9,65 @@ const TYPE_LABELS = {
 
 export default function SourceCard({ source }) {
   const [expanded, setExpanded] = useState(false);
+  const [saved, setSaved] = useState(() => isBookmarked(source));
   const typeLabel = TYPE_LABELS[source.type];
 
-  const handleShare = async () => {
-    const shareText = `${source.banglaTranslation}\n\n— ${
-      source.bookTitle || source.title
-    }${source.author ? ` (${source.author})` : ""}\n\n${source.url || ""}`;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({ text: shareText });
-      } catch {
-        // ব্যবহারকারী শেয়ার বাতিল করলে কিছু করার দরকার নেই
-      }
-    } else {
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    }
+  const handleBookmark = () => {
+    const nowSaved = toggleBookmark(source);
+    setSaved(nowSaved);
   };
+
+const handleShare = async () => {
+  const refParts = [];
+  if (source.surahName) {
+    refParts.push(`${source.surahName}, আয়াত ${source.ayahNumber}`);
+  }
+  if (source.hadithSource) {
+    refParts.push(`বর্ণনায়: ${source.hadithSource}`);
+  }
+  refParts.push(source.bookTitle || source.title);
+  if (source.author) {
+    refParts.push(source.author);
+  }
+
+  const shareText = `${source.banglaTranslation}\n\n— ${refParts.join(" | ")}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: shareText });
+    } catch {
+      // ব্যবহারকারী শেয়ার বাতিল করলে কিছু করার দরকার নেই
+    }
+  } else {
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  }
+};
 
   return (
     <article className="source-card">
-      {typeLabel && (
-        <span className={`source-card__tag source-card__tag--${source.type}`}>
-          {typeLabel}
-        </span>
-      )}
+      <div className="source-card__top">
+        {typeLabel && (
+          <span
+            className={`source-card__tag source-card__tag--${source.type}`}
+          >
+            {typeLabel}
+          </span>
+        )}
+        <button
+          type="button"
+          className={`source-card__bookmark ${
+            saved ? "source-card__bookmark--active" : ""
+          }`}
+          onClick={handleBookmark}
+          aria-label={saved ? "বুকমার্ক সরান" : "সংরক্ষণ করুন"}
+        >
+          <svg viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8">
+            <path d="M6 3.5h12a1 1 0 011 1V21l-7-4-7 4V4.5a1 1 0 011-1z" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+
       <div className="source-card__arabic-wrap">
         <p
           className={`source-card__arabic ${
