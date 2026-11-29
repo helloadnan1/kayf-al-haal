@@ -157,6 +157,10 @@ async function toBanglaAnswer(originalMessage, passages, apiKey) {
     "4. কোনোটাই প্রাসঙ্গিক না হলে items খালি রাখো এবং intro-তে honestly বলো",
     "",
     "5. বিভাগ ঠিক করার সময়: সরাসরি 'আয়াত:' বা ﴿ ﴾ চিহ্নযুক্ত অংশ থাকলে সেটা আয়াত; 'قال رسول الله ﷺ' বা হাদিসের সনদ-বাক্য থাকলে সেটা হাদিস; বাকিটা আলেম/ইমামের হিকমাহ/নসিহত হিসেবে ধরো",
+    "6. প্রতিটা আইটেমের জন্য 'type' লেখো: 'ayat', 'hadith', অথবা 'hikmah'",
+    "7. type 'ayat' হলে: টেক্সটে ۝ চিহ্নের পাশের সংখ্যা এবং [সূরার নাম: নম্বর] ফরম্যাট খুঁজে surahName (বাংলায় সূরার নাম, যেমন 'সূরা আর-রা'দ') ও ayahNumber (শুধু সংখ্যা) বের করো। না পেলে null দাও",
+    "8. type 'hadith' হলে: টেক্সটে 'أخرجه' বা 'رواه' এর পরের নাম (যেমন البخاري → বুখারী, مسلم → মুসলিম, أحمد → আহমাদ, الترمذي → তিরমিযি) থেকে hadithSource (বাংলায়) বের করো। উল্লেখ না থাকলে null দাও",
+    "",
     "শুধু নিচের JSON ফরম্যাটে উত্তর দাও, অন্য কোনো টেক্সট/ব্যাখ্যা/মার্কডাউন না:",
     '{"intro": "বাংলায় ভূমিকা", "items": [{"index": 1, "translation": "বাংলা অনুবাদ/অর্থ"}, {"index": 3, "translation": "বাংলা অনুবাদ/অর্থ"}]}',
   ].join("\n");
@@ -187,6 +191,10 @@ async function toBanglaAnswer(originalMessage, passages, apiKey) {
         arabicText: p.text,
         banglaTranslation: item.translation || "",
         url: p.url,
+        type: item.type || null,
+        surahName: item.surahName || null,
+        ayahNumber: item.ayahNumber || null,
+        hadithSource: item.hadithSource || null,
       };
     })
     .filter(Boolean);

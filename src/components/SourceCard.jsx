@@ -1,15 +1,26 @@
 import { useState } from "react";
 
+const TYPE_LABELS = {
+  ayat: "আয়াত",
+  hadith: "হাদিস",
+  hikmah: "হিকমাহ",
+};
+
 export default function SourceCard({ source }) {
   const [expanded, setExpanded] = useState(false);
+  const typeLabel = TYPE_LABELS[source.type];
 
   return (
     <article className="source-card">
+      {typeLabel && (
+        <span className={`source-card__tag source-card__tag--${source.type}`}>
+          {typeLabel}
+        </span>
+      )}
       <div className="source-card__arabic-wrap">
         <p
-          className={`source-card__arabic ${
-            expanded ? "source-card__arabic--expanded" : ""
-          }`}
+          className={`source-card__arabic ${expanded ? "source-card__arabic--expanded" : ""
+            }`}
           dir="rtl"
           lang="ar"
         >
@@ -37,6 +48,13 @@ export default function SourceCard({ source }) {
 
       {source.banglaTranslation && (
         <p className="source-card__bangla">{source.banglaTranslation}</p>
+      )}
+
+      {(source.surahName || source.hadithSource) && (
+        <p className="source-card__ref">
+          {source.surahName && `${source.surahName}, আয়াত ${source.ayahNumber}`}
+          {source.hadithSource && `সহীহ/বর্ণনা: ${source.hadithSource}`}
+        </p>
       )}
 
       <footer className="source-card__signoff">
