@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ChatWindow from "./components/ChatWindow";
 import "./App.css";
 
@@ -12,6 +12,20 @@ export default function App() {
     },
   ]);
   const [loading, setLoading] = useState(false);
+
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("kayf-theme");
+    if (saved) return saved === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      "data-theme",
+      isDark ? "dark" : "light"
+    );
+    localStorage.setItem("kayf-theme", isDark ? "dark" : "light");
+  }, [isDark]);
 
   const sendMessage = async (text) => {
     if (!text.trim() || loading) return;
@@ -58,7 +72,36 @@ export default function App() {
           <h1>কাইফ আল হাল?</h1>
           <p>জীবনের প্রতিটি অবস্থায় আয়াত, হাদিস ও হিকমাহর সন্ধানে</p>
         </div>
-        <img src="/logo.svg" alt="কাইফ আল হাল লোগো" className="app-header__logo" />
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={() => setIsDark((d) => !d)}
+          aria-label={isDark ? "লাইট মোড চালু করুন" : "ডার্ক মোড চালু করুন"}
+        >
+          {isDark ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <circle cx="12" cy="12" r="4.2" />
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.5 14.5a8.5 8.5 0 11-9-13 7 7 0 009 13z" />
+            </svg>
+          )}
+        </button>
+        <img
+          src="/logo.svg"
+          alt="কাইফ আল হাল লোগো"
+          className="app-header__logo"
+        />
       </header>
       <ChatWindow messages={messages} loading={loading} onSend={sendMessage} />
     </div>

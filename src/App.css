@@ -6,6 +6,20 @@
   --emerald-dark: #0f352c;
   --gold: #b8872b;
   --muted: #6b7a72;
+  --tint: rgba(23, 74, 61, 0.06);
+  --divider: rgba(23, 74, 61, 0.2);
+}
+
+[data-theme="dark"] {
+  --parchment: #10201b;
+  --paper: #182a23;
+  --ink: #ece6d6;
+  --emerald: #2f7a63;
+  --emerald-dark: #1c4d3e;
+  --gold: #d6ad5c;
+  --muted: #8fa198;
+  --tint: rgba(214, 173, 92, 0.08);
+  --divider: rgba(236, 230, 214, 0.16);
 }
 
 * {
@@ -24,6 +38,7 @@ body {
   background: var(--parchment);
   color: var(--ink);
   font-family: "Hind Siliguri", sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .app-shell {
@@ -152,7 +167,7 @@ body {
 .msg__intro {
   margin: 0 0 1.1rem;
   padding: 1.1rem 1.3rem;
-  background: rgba(23, 74, 61, 0.06);
+  background: var(--tint);
   border: 1.5px solid var(--gold);
   border-radius: 10px;
   font-family: "Noto Serif Bengali", serif;
@@ -239,7 +254,7 @@ body {
   gap: 0.25rem;
   padding-top: 0.8rem;
   margin-top: 1rem;
-  border-top: 1px dashed rgba(23, 74, 61, 0.25);
+  border-top: 1px dashed var(--divider);
 }
 
 .source-card__book {
@@ -334,13 +349,13 @@ body {
   gap: 0.6rem;
   padding: 1rem clamp(1rem, 4vw, 2.5rem);
   padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + 56px);
-  border-top: 1px solid rgba(23, 74, 61, 0.15);
+  border-top: 1px solid var(--divider);
   background: var(--paper);
 }
 
 .chat-window__form input {
   flex: 1;
-  border: 1px solid rgba(23, 74, 61, 0.25);
+  border: 1px solid var(--divider);
   padding: 0.7rem 0.9rem;
   font-family: inherit;
   font-size: 0.95rem;
@@ -372,4 +387,26 @@ body {
   .chat-window__loading span {
     animation: none;
   }
+}
+
+.theme-toggle {
+  position: relative;
+  z-index: 1;
+  background: rgba(242, 238, 223, 0.12);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
 }
