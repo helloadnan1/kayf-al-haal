@@ -162,7 +162,7 @@ async function toBanglaAnswer(originalMessage, passages, apiKey) {
     "8. type 'hadith' হলে: টেক্সটে 'أخرجه' বা 'رواه' এর পরের নাম (যেমন البخاري → বুখারী, مسلم → মুসলিম, أحمد → আহমাদ, الترمذي → তিরমিযি) থেকে hadithSource (বাংলায়) বের করো। উল্লেখ না থাকলে null দাও",
     "",
     "শুধু নিচের JSON ফরম্যাটে উত্তর দাও, অন্য কোনো টেক্সট/ব্যাখ্যা/মার্কডাউন না:",
-    '{"intro": "বাংলায় ভূমিকা", "items": [{"index": 1, "translation": "বাংলা অনুবাদ/অর্থ"}, {"index": 3, "translation": "বাংলা অনুবাদ/অর্থ"}]}',
+    '{"intro": "বাংলায় ভূমিকা", "items": [{"index": 1, "translation": "বাংলা অনুবাদ/অর্থ", "type": "ayat", "surahName": "সূরা আর-রা\'দ", "ayahNumber": "28", "hadithSource": null}, {"index": 3, "translation": "বাংলা অনুবাদ/অর্থ", "type": "hikmah", "surahName": null, "ayahNumber": null, "hadithSource": null}]}',
   ].join("\n");
 
   const raw = await callGemini(prompt, apiKey);
