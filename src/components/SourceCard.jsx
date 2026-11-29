@@ -10,6 +10,23 @@ export default function SourceCard({ source }) {
   const [expanded, setExpanded] = useState(false);
   const typeLabel = TYPE_LABELS[source.type];
 
+  const handleShare = async () => {
+    const shareText = `${source.banglaTranslation}\n\n— ${
+      source.bookTitle || source.title
+    }${source.author ? ` (${source.author})` : ""}\n\n${source.url || ""}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: shareText });
+      } catch {
+        // ব্যবহারকারী শেয়ার বাতিল করলে কিছু করার দরকার নেই
+      }
+    } else {
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <article className="source-card">
       {typeLabel && (
@@ -19,8 +36,9 @@ export default function SourceCard({ source }) {
       )}
       <div className="source-card__arabic-wrap">
         <p
-          className={`source-card__arabic ${expanded ? "source-card__arabic--expanded" : ""
-            }`}
+          className={`source-card__arabic ${
+            expanded ? "source-card__arabic--expanded" : ""
+          }`}
           dir="rtl"
           lang="ar"
         >
@@ -52,7 +70,8 @@ export default function SourceCard({ source }) {
 
       {(source.surahName || source.hadithSource) && (
         <p className="source-card__ref">
-          {source.surahName && `${source.surahName}, আয়াত ${source.ayahNumber}`}
+          {source.surahName &&
+            `${source.surahName}, আয়াত ${source.ayahNumber}`}
           {source.hadithSource && `সহীহ/বর্ণনা: ${source.hadithSource}`}
         </p>
       )}
@@ -64,16 +83,26 @@ export default function SourceCard({ source }) {
         {source.author && (
           <span className="source-card__author">— {source.author}</span>
         )}
-        {source.url && (
-          <a
-            className="source-card__link"
-            href={source.url}
-            target="_blank"
-            rel="noreferrer"
+
+        <div className="source-card__actions">
+          {source.url && (
+            <a
+              className="source-card__link"
+              href={source.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              মূল সোর্স দেখুন
+            </a>
+          )}
+          <button
+            type="button"
+            className="source-card__share"
+            onClick={handleShare}
           >
-            মূল সোর্স দেখুন
-          </a>
-        )}
+            শেয়ার করুন
+          </button>
+        </div>
       </footer>
     </article>
   );

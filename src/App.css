@@ -390,6 +390,7 @@ body {
 }
 
 .theme-toggle {
+  display: none;
   position: relative;
   z-index: 1;
   background: rgba(242, 238, 223, 0.12);
@@ -398,7 +399,7 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  display: flex;
+  /* display: flex; */
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -409,4 +410,27 @@ body {
 .theme-toggle svg {
   width: 18px;
   height: 18px;
+}
+
+.source-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.source-card__share {
+  background: none;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "Hind Siliguri", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.source-card__share:hover {
+  background: var(--tint);
 }

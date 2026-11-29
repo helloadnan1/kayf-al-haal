@@ -13,11 +13,12 @@ export default function App() {
   ]);
   const [loading, setLoading] = useState(false);
 
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("kayf-theme");
-    if (saved) return saved === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const [isDark, setIsDark] = useState(false); // ← ডার্ক মোড সাময়িক বন্ধ, আগের লজিক কমেন্টে রাখা হলো
+// const [isDark, setIsDark] = useState(() => {
+//   const saved = localStorage.getItem("kayf-theme");
+//   if (saved) return saved === "dark";
+//   return window.matchMedia("(prefers-color-scheme: dark)").matches;
+// });
 
   useEffect(() => {
     document.documentElement.setAttribute(
